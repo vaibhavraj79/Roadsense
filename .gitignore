@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+data/*.db
+weights/*.pt
+datasets/
+runs/
+eval/results/ultralytics/
+*.mp4
+
+weights/
+data/
+*.pt
+*.pth
+*.onnx
+*.zip
+__pycache__/
