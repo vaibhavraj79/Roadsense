@@ -1,4 +1,4 @@
-"""RoadSense AI - real-time pothole & speed-breaker alerts.   Run:  python -m streamlit run app.py"""
+﻿"""RoadSense AI - real-time pothole & speed-breaker alerts.   Run:  python -m streamlit run app.py"""
 import json
 import tempfile
 import time
@@ -164,7 +164,7 @@ with tab_live:
         if files:
             cols = st.columns(2)
             for i, f in enumerate(files):
-                img = cv2.imdecode(bytearray(f.getvalue()), cv2.IMREAD_COLOR)
+                img = cv2.imdecode(__import__("numpy").frombuffer(f.getvalue(), dtype="uint8"), cv2.IMREAD_COLOR)
                 dets = detector.predict(img)
                 cols[i % 2].image(draw(img, dets), channels="BGR", caption=f"{f.name} · {len(dets)} hazard(s)", width="stretch")
 
